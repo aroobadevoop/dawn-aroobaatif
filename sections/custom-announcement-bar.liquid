@@ -1,0 +1,81 @@
+<div class="announcement-bar">
+  {% for block in section.blocks %}
+    <span class="announcement-message" {{ block.shopify_attributes }}>
+      {{ block.settings.message }}
+    </span>
+
+    {% unless forloop.last %}
+      <span class="announcement-dot">•</span>
+    {% endunless %}
+  {% endfor %}
+</div>
+<style>
+  .announcement-bar {
+    background-color: {{ section.settings.background_color }};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .announcement-message {
+    color: {{ section.settings.text_color }};
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .announcement-dot {
+    color: {{ section.settings.text_color }};
+    font-size: 10px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "message",
+          "label": "Message text",
+          "default": "Free shipping on orders over $59"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Announcement Bar",
+      "blocks": [
+        { "type": "message" },
+        { "type": "message" },
+        { "type": "message" },
+        { "type": "message" }
+      ]
+    }
+  ]
+}
+{% endschema %}
